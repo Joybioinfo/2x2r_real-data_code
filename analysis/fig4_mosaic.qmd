@@ -1,0 +1,211 @@
+---
+title: "Figure 4: Mosaic Plot – Onset Stage Enrichment"
+format:
+    html:
+        toc: false
+        self-contained: true
+        fig-width: 5
+        fig-height: 8
+execute:
+    echo: false
+    warning: false
+    message: false
+editor:
+    spellcheck: false
+---
+
+```{r setup}
+library(tidyverse)
+library(readxl)
+library(patchwork)
+library(knitr)
+
+results_dir  <- "/Users/zhengyi/Project_research/methods_2x2r_code/results_corrected/"
+resource_dir <- "/Users/zhengyi/Project_research/1.11_G3C/cross_rG_realdata/resource/"
+figures_dir  <- "/Users/zhengyi/Project_research/1.11_G3C/cross_rG_realdata/01_figures/"
+
+source(file.path(figures_dir, "theme_xrg.R"))
+source(file.path(figures_dir, "plot_mosaic_rho.R"))
+
+# Cramér's V
+cramers_v <- function(tbl) {
+    chi2 <- suppressWarnings(chisq.test(tbl)$statistic)
+    n    <- sum(tbl)
+    k    <- min(nrow(tbl), ncol(tbl))
+    unname(sqrt(chi2 / (n * (k - 1))))
+}
+
+# Row-level chi-square p-values
+compute_row_pvals <- function(tbl) {
+    rows <- rownames(tbl)
+    sapply(rows, function(r) {
+        selected <- tbl[r, , drop = FALSE]
+        rest     <- colSums(tbl) - selected
+        mat      <- rbind(selected, rest)
+        suppressWarnings(chisq.test(mat)$p.value)
+    })
+}
+
+# Prepare contingency table for plot_mosaic()
+prep_mosaic_df <- function(tbl, stage_col) {
+    as.data.frame.table(tbl) |>
+        rename(Stage = 1, XrG_sig = 2) |>
+        mutate(
+            Stage   = factor(Stage,   levels = rev(levels(Stage))),
+            XrG_sig = factor(XrG_sig, levels = rev(c("rho", "Significant", "Non-significant")))
+        ) |>
+        group_by(Stage) |>
+        arrange(desc(XrG_sig), .by_group = TRUE) |>
+        mutate(
+            Proportion = Freq / sum(Freq),
+            cumProp    = cumsum(Proportion),
+            prop_mid   = case_when(
+                XrG_sig == "rho"             ~ Proportion / 2,
+                XrG_sig == "Significant"     ~ (cumProp - Proportion) + Proportion / 2,
+                XrG_sig == "Non-significant" ~ (cumProp - Proportion) + (Proportion - 0.8) / 2
+            ),
+            label_text = paste0(sprintf("%.1f", Proportion * 100), " (", Freq, ")")
+        ) |>
+        ungroup() |>
+        rename(!!stage_col := Stage)
+}
+```
+
+```{r load_data}
+df_all <- readRDS(file.path(results_dir, "full_2x2r.rds"))
+
+trait_desc <- read_excel(file.path(resource_dir, "ukbb_trait_description.xlsx"))[, c(1, 3, 4)] |>
+    rename(trait_code = Phenotype_Code, name = Display_Name, stage = Onset_stage)
+```
+
+```{r qc_classify}
+# Helper: FDR<0.05 count for a logical mask
+fdr_sig <- function(mask) {
+    p <- df_all$P_asym[mask & !is.na(mask)]
+    sum(p.adjust(p, method = "BH") < 0.05, na.rm = TRUE)
+}
+
+# QC Step 1: all 6 rG significant (|z| > 1.96)
+qc1 <- abs(df_all$rG_11 / df_all$rG_11_se) > 1.96 &
+       abs(df_all$rG_22 / df_all$rG_22_se) > 1.96 &
+       abs(df_all$rG_12 / df_all$rG_12_se) > 1.96 &
+       abs(df_all$rG_21 / df_all$rG_21_se) > 1.96 &
+       abs(df_all$rGX   / df_all$rGX_se)   > 1.96 &
+       abs(df_all$rGY   / df_all$rGY_se)   > 1.96
+
+# QC Step 2: rG_11 & rG_22 same sign
+qc2 <- sign(df_all$rG_11) == sign(df_all$rG_22)
+
+# QC Step 3: rG_12, rG_21 inside rG_11/rG_22 range ± 1.96·SE
+rg_lo <- pmin(df_all$rG_11, df_all$rG_22)
+rg_hi <- pmax(df_all$rG_11, df_all$rG_22)
+se_lo <- ifelse(df_all$rG_11 < df_all$rG_22, df_all$rG_11_se, df_all$rG_22_se)
+se_hi <- ifelse(df_all$rG_11 < df_all$rG_22, df_all$rG_22_se, df_all$rG_11_se)
+qc3   <- (df_all$rG_12 >= rg_lo - 1.96*(se_lo + df_all$rG_12_se)) &
+         (df_all$rG_12 <= rg_hi + 1.96*(se_hi + df_all$rG_12_se)) &
+         (df_all$rG_21 >= rg_lo - 1.96*(se_lo + df_all$rG_21_se)) &
+         (df_all$rG_21 <= rg_hi + 1.96*(se_hi + df_all$rG_21_se))
+
+pass_qc_base <- qc1 & qc2 & qc3 &
+    complete.cases(df_all[, c("rG_11","rG_22","rG_12","rG_21","rGX","rGY")])
+
+# Step 4: optional classification only
+high_rgxy <- df_all$rGX > 0.8 & df_all$rGY > 0.8
+
+# QC funnel table with FDR<0.05 column
+masks <- list(
+    rep(TRUE, nrow(df_all)),
+    qc1,
+    qc1 & qc2,
+    pass_qc_base,
+    pass_qc_base & high_rgxy
+)
+p_sig <- function(mask) {
+    p <- df_all$P_asym[mask & !is.na(mask)]
+    sum(p < 0.05, na.rm = TRUE)
+}
+
+qc_counts <- data.frame(
+    Step = c(
+        "Total pairs",
+        "Step 1: all 6 rG significant (|z| > 1.96)",
+        "Step 2: rG_11 & rG_22 same sign",
+        "Step 3: rG_12, rG_21 inside rG_11/rG_22 range ± 1.96·SE",
+        "Step 4 (optional): rG^X > 0.8 & rG^Y > 0.8"
+    ),
+    N          = sapply(masks, function(m) sum(m, na.rm = TRUE)),
+    `P<0.05`   = sapply(masks, p_sig),
+    `FDR<0.05` = sapply(masks, fdr_sig)
+)
+knitr::kable(qc_counts, caption = "QC funnel")
+
+# Build analysis subset with 3-category XrG_sig
+df_base <- df_all[pass_qc_base & !is.na(pass_qc_base), ] |>
+    mutate(
+        high_rgxy = rGX > 0.8 & rGY > 0.8,
+        exposure  = if_else(direction == "X->Y", trait1, trait2),
+        outcome   = if_else(direction == "X->Y", trait2, trait1),
+        FDR_base  = p.adjust(P_asym, method = "BH"),
+        XrG_sig   = factor(case_when(
+            high_rgxy & FDR_base < 0.05 ~ "rho",
+            FDR_base < 0.05             ~ "Significant",
+            TRUE                        ~ "Non-significant"
+        ), levels = c("rho", "Significant", "Non-significant"))
+    )
+```
+
+```{r stage_annotation}
+df_stage <- df_base |>
+    left_join(trait_desc |> select(trait_code, stage_exp = stage),
+              by = c("exposure" = "trait_code")) |>
+    left_join(trait_desc |> select(trait_code, stage_out = stage),
+              by = c("outcome" = "trait_code")) |>
+    filter(!is.na(stage_exp), !is.na(stage_out)) |>
+    mutate(stage_pair = paste(stage_exp, stage_out, sep = " - "))
+```
+
+```{r mosaic_plot, fig.width=5, fig.height=8}
+# Exposure stage
+tb_exp        <- table(df_stage$stage_exp, df_stage$XrG_sig,
+                       dnn = c("Stage_X", "XrG_sig"))
+chi_exp       <- chisq.test(tb_exp)
+v_exp         <- cramers_v(tb_exp)
+cat("Exposure stage  | Chi2 p =", format(chi_exp$p.value, digits=3),
+    "| Cramér's V =", round(v_exp, 3), "\n")
+row_pvals_exp <- compute_row_pvals(tb_exp)
+df_exp        <- prep_mosaic_df(tb_exp, "Stage_X")
+
+gg_exp <- plot_mosaic(df_exp, "Stage_X", "Stage of Trait X",
+                      show_legend = TRUE,
+                      p_value     = chi_exp$p.value,
+                      row_p_values = row_pvals_exp)
+
+# Exposure × Outcome stage
+tb_pair        <- table(df_stage$stage_pair, df_stage$XrG_sig,
+                        dnn = c("Stage", "XrG_sig"))
+chi_pair       <- chisq.test(tb_pair)
+v_pair         <- cramers_v(tb_pair)
+cat("Stage pair      | Chi2 p =", format(chi_pair$p.value, digits=3),
+    "| Cramér's V =", round(v_pair, 3), "\n")
+row_pvals_pair <- compute_row_pvals(tb_pair)
+df_pair        <- prep_mosaic_df(tb_pair, "Stage")
+
+gg_pair <- plot_mosaic(df_pair, "Stage", "Stage of Trait X & Trait Y",
+                       show_legend  = FALSE,
+                       p_value      = chi_pair$p.value,
+                       row_p_values = row_pvals_pair)
+
+# Combined
+combined <- gg_exp / gg_pair + plot_layout(heights = c(1, 2))
+combined
+
+# PDF output: half A4 text width (80mm ≈ 3.15 in), height ≈ 28 lines × 14pt
+ggsave(
+    filename = "fig4_mosaic.pdf",
+    plot     = combined,
+    width    = 7,
+    height   = 5,
+    units    = "in",
+    device   = cairo_pdf
+)
+```
