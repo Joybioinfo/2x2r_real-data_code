@@ -62,7 +62,7 @@ prep_mosaic_df <- function(tbl, stage_col) {
             prop_mid   = case_when(
                 XrG_sig == "rho"             ~ Proportion / 2,
                 XrG_sig == "Significant"     ~ (cumProp - Proportion) + Proportion / 2,
-                XrG_sig == "Non-significant" ~ (cumProp - Proportion) + (Proportion - 0.8) / 2
+                XrG_sig == "Non-significant" ~ (cumProp - Proportion) + (Proportion - 0.85) / 2
             ),
             label_text = paste0(sprintf("%.1f", Proportion * 100), " (", Freq, ")")
         ) |>
@@ -165,35 +165,52 @@ df_stage <- df_base |>
 ```
 
 ```{r mosaic_plot, fig.width=5, fig.height=8}
-# Exposure stage
-tb_exp        <- table(df_stage$stage_exp, df_stage$XrG_sig,
+# Binary XrG_sig: merge "rho" + "Significant" → "Significant (FDR<0.05)"
+df_stage_2 <- df_stage |>
+    mutate(XrG_sig_2 = if_else(XrG_sig != "Non-significant",
+                               "Significant (FDR<0.05)", "Non-significant"))
+
+# Exposure stage — 2×2 chi-square
+tb_exp_2      <- table(df_stage_2$stage_exp, df_stage_2$XrG_sig_2,
                        dnn = c("Stage_X", "XrG_sig"))
-chi_exp       <- chisq.test(tb_exp)
-v_exp         <- cramers_v(tb_exp)
+chi_exp       <- chisq.test(tb_exp_2)
+v_exp         <- cramers_v(tb_exp_2)
 cat("Exposure stage  | Chi2 p =", format(chi_exp$p.value, digits=3),
     "| Cramér's V =", round(v_exp, 3), "\n")
-row_pvals_exp <- compute_row_pvals(tb_exp)
-df_exp        <- prep_mosaic_df(tb_exp, "Stage_X")
+
+# Row p-values also from 2×2
+row_pvals_exp <- compute_row_pvals(tb_exp_2)
+
+# Mosaic still uses 3-category table for visualisation
+tb_exp  <- table(df_stage$stage_exp, df_stage$XrG_sig,
+                 dnn = c("Stage_X", "XrG_sig"))
+df_exp  <- prep_mosaic_df(tb_exp, "Stage_X")
 
 gg_exp <- plot_mosaic(df_exp, "Stage_X", "Stage of Trait X",
-                      show_legend = TRUE,
-                      p_value     = chi_exp$p.value,
-                      row_p_values = row_pvals_exp)
+                      show_legend  = TRUE,
+                      p_value      = chi_exp$p.value,
+                      row_p_values = row_pvals_exp) +
+    ggplot2::coord_cartesian(xlim = c(0, 0.15))
 
-# Exposure × Outcome stage
-tb_pair        <- table(df_stage$stage_pair, df_stage$XrG_sig,
+# Exposure × Outcome stage — 2×2 chi-square
+tb_pair_2      <- table(df_stage_2$stage_pair, df_stage_2$XrG_sig_2,
                         dnn = c("Stage", "XrG_sig"))
-chi_pair       <- chisq.test(tb_pair)
-v_pair         <- cramers_v(tb_pair)
+chi_pair       <- chisq.test(tb_pair_2)
+v_pair         <- cramers_v(tb_pair_2)
 cat("Stage pair      | Chi2 p =", format(chi_pair$p.value, digits=3),
     "| Cramér's V =", round(v_pair, 3), "\n")
-row_pvals_pair <- compute_row_pvals(tb_pair)
-df_pair        <- prep_mosaic_df(tb_pair, "Stage")
+
+row_pvals_pair <- compute_row_pvals(tb_pair_2)
+
+tb_pair <- table(df_stage$stage_pair, df_stage$XrG_sig,
+                 dnn = c("Stage", "XrG_sig"))
+df_pair <- prep_mosaic_df(tb_pair, "Stage")
 
 gg_pair <- plot_mosaic(df_pair, "Stage", "Stage of Trait X & Trait Y",
                        show_legend  = FALSE,
                        p_value      = chi_pair$p.value,
-                       row_p_values = row_pvals_pair)
+                       row_p_values = row_pvals_pair) +
+    ggplot2::coord_cartesian(xlim = c(0, 0.15))
 
 # Combined
 combined <- gg_exp / gg_pair + plot_layout(heights = c(1, 2))
