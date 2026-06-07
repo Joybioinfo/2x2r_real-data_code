@@ -237,7 +237,25 @@ cat("Direction X->Y:", sum(df_sig$direction == "X->Y"), "\n")
 cat("Direction Y->X:", sum(df_sig$direction == "Y->X"), "\n")
 ```
 
-### Top 30 발견 森林图
+```{r export_rho_pairs}
+# Export 243 "rho" pairs: FDR<0.05 AND rGX>0.8 AND rGY>0.8
+df_rho <- df_sig |>
+    filter(XrG_sig == "rho") |>
+    select(
+        direction, exposure, exposure_name, outcome, outcome_name,
+        rG_11, rG_11_se, rG_22, rG_22_se,
+        rG_12, rG_12_se, rG_21, rG_21_se,
+        rGX, rGX_se, rGY, rGY_se,
+        delta, P_asym, FDR_base
+    ) |>
+    arrange(FDR_base)
+
+out_csv <- file.path(results_dir, "rho_pairs_FDR05_rGXY08.csv")
+write_csv(df_rho, out_csv)
+cat("Exported", nrow(df_rho), "rho pairs to:", out_csv, "\n")
+```
+
+### Top 30 森林图
 
 ```{r forest_top30, fig.width=9, fig.height=11}
 top30 <- df_sig |>
