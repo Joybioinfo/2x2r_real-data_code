@@ -237,6 +237,41 @@ cat("Direction X->Y:", sum(df_sig$direction == "X->Y"), "\n")
 cat("Direction Y->X:", sum(df_sig$direction == "Y->X"), "\n")
 ```
 
+```{r export_rho_pairs}
+# Export "rho" pairs: FDR<0.05 AND rGX>0.8 AND rGY>0.8
+# Trait names are added only when ukbb_trait_description.xlsx is available
+xlsx_path <- file.path(resource_dir, "ukbb_trait_description.xlsx")
+has_names <- file.exists(xlsx_path)
+
+df_rho <- df_sig |>
+    filter(XrG_sig == "rho") |>
+    select(
+        direction, exposure, outcome,
+        rG_11, rG_11_se, rG_22, rG_22_se,
+        rG_12, rG_12_se, rG_21, rG_21_se,
+        rGX, rGX_se, rGY, rGY_se,
+        delta, P_asym, FDR_base
+    ) |>
+    arrange(FDR_base)
+
+if (has_names) {
+    df_rho <- df_rho |>
+        mutate(
+            exposure_name = map_chr(exposure, code_to_name),
+            outcome_name  = map_chr(outcome,  code_to_name)
+        ) |>
+        relocate(exposure_name, .after = exposure) |>
+        relocate(outcome_name,  .after = outcome)
+    cat("Trait names added from xlsx.\n")
+} else {
+    cat("ukbb_trait_description.xlsx not found — exporting trait codes only.\n")
+}
+
+out_csv <- file.path(results_dir, "rho_pairs_FDR05_rGXY08.csv")
+write_csv(df_rho, out_csv)
+cat("Exported", nrow(df_rho), "rho pairs to:", out_csv, "\n")
+```
+
 ### Top 30 발견 森林图
 
 ```{r forest_top30, fig.width=9, fig.height=11}
