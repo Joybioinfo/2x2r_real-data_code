@@ -1,0 +1,212 @@
+trait,name,onset,domain
+"100001","Food weight intake yesterday","Late","Diet"
+"100002","Energy intake yesterday","Late","Diet"
+"100003","Protein intake yesterday","Late","Diet"
+"100004","Fat intake yesterday","Late","Diet"
+"100005","Carbohydrate intake yesterday","Late",NA
+"100006","Saturated fat intake yesterday","Late",NA
+"100007","Polyunsaturated fat intake yesterday","Late",NA
+"100008","Total sugars intake yesterday","Late","Diet"
+"100009","Englyst dietary fibre intake yesterday","Late","Diet"
+"100011","Iron intake yesterday","Late","Diet"
+"100012","Vitamin B6 intake yesterday","Late",NA
+"100013","Vitamin B12 intake yesterday","Late",NA
+"100015","Vitamin C intake yesterday","Late",NA
+"100021","Vitamin D intake yesterday","Late",NA
+"100024","Calcium intake yesterday","Late",NA
+"100025","Vitamin E intake yesterday","Late",NA
+"100150","Drinking water","Late",NA
+"100240","Coffee consumed","Late",NA
+"100390","Tea consumed","Late",NA
+"100400","Standard tea intake","Late",NA
+"100520","Milk intake","Late",NA
+"100590","Red wine intake","Late","Diet"
+"100670","White wine intake","Late","Diet"
+"100710","Beer/cider intake","Late",NA
+"100730","Spirits intake","Late",NA
+"102","Pulse rate autoread","Late","Health"
+"102330","Sweets intake","Late",NA
+"1031","Frequency of friend/family visits","Late","Relationships"
+"104400","Fruit consumers","Late","Diet"
+"1050","Time spend outdoors in summer","Late","Activity"
+"1060","Time spent outdoors in winter","Late","Activity"
+"1070","Time spent watching TV","Late","Activity"
+"1080","Time spent using computer","Late","Activity"
+"1090","Time spent driving","Late","Activity"
+"1100","Drive faster than motorway speed limit","Late","Activity"
+"1110","Length of mobile phone use","Late","Activity"
+"1160","Sleep duration","Late","Sleeping"
+"1170","Getting up in morning","Late","Sleeping"
+"1180","Morning/evening person (chronotype)","Late","Sleeping"
+"1190","Nap during day","Late","Sleeping"
+"1200","Sleeplessness / insomnia","Late","Sleeping"
+"1210","Snoring","Late","Sleeping"
+"1239","Current tobacco smoking","Late","Tobacco"
+"1249","Past tobacco smoking","Late","Tobacco"
+"1259","Smoking/smokers in household","Late","Tobacco"
+"1269","Exposure to tobacco smoke at home","Late","Tobacco"
+"1289","Cooked vegetable intake","Late","Diet"
+"1299","Salad / raw vegetable intake","Late","Diet"
+"1309","Fresh fruit intake","Late","Diet"
+"1329","Oily fish intake","Late","Diet"
+"1349","Processed meat intake","Late","Diet"
+"1438","Bread intake","Late","Diet"
+"1488","Tea intake","Late","Diet"
+"1498","Coffee intake","Late","Diet"
+"1528","Water intake","Late","Diet"
+"1558","Alcohol intake frequency.","Late","Diet"
+"1568","Average weekly red wine intake","Late","Diet"
+"1578","Average weekly champagne plus white wine intake","Late","Diet"
+"1588","Average weekly beer plus cider intake","Late","Diet"
+"1598","Average weekly spirits intake","Late","Diet"
+"1727","Ease of skin tanning","Late",NA
+"1757","Facial ageing","Late","Anthropometry"
+"1920","Mood swings","Late","Mood"
+"1930","Miserableness","Late","Mood"
+"1960","Fed-up feelings","Late","Mood"
+"1970","Nervous feelings","Late","Mood"
+"1980","Worrier / anxious feelings","Late","Mood"
+"2000","Worry too long after embarrassment","Late","Mood"
+"20002_1065","Hypertension","Late","Health"
+"20023","Mean time to correctly identify matches","Late","Health"
+"2010","Suffer from 'nerves'","Late","Mood"
+"20116_2","Smoking status: Current","Late","Tobacco"
+"20127","Neuroticism score","Late","Mood"
+"2020","Loneliness, isolation","Late","Mood"
+"2030","Guilty feelings","Late","Mood"
+"2040","Risk taking","Late","Mood"
+"20414","Frequency of drinking alcohol","Late","Diet"
+"20458","General happiness","Late","Mood"
+"20459","General happiness with own health","Late","Mood"
+"20460","Belief that own life is meaningful","Late",NA
+"20533","Trouble falling asleep","Late",NA
+"20535","Waking too early","Late",NA
+"20544_11","Depression","Late","Mood"
+"21001","Body mass index (BMI)","Late","Health"
+"21002","Weight","Late","Health"
+"2178","Overall health rating","Late","Health"
+"22127","Doctor diagnosed asthma","Late",NA
+"2247_0","No hearing difficulty/problem","Late","Health"
+"2296","Falls in the last year","Late","Health"
+"2306","Weight change compared with 1 year ago","Late","Health"
+"23102","Whole body water mass","Late","Health"
+"2335","Chest pain or discomfort","Late","Health"
+"2453","Cancer diagnosed by doctor","Late",NA
+"398","Number of correct matches in round","Late","Health"
+"40009","Reported occurrences of cancer","Late",NA
+"4079","Diastolic blood pressure","Late","Health"
+"4080","Systolic blood pressure","Late","Health"
+"4194","Pulse rate","Late","Health"
+"4288","Time to answer","Late","Health"
+"4526","Happiness","Late","Mood"
+"4537","Work/job satisfaction","Late","Mood"
+"4548","Health satisfaction","Late","Mood"
+"4559","Family relationship satisfaction","Late","Mood"
+"4570","Friendships satisfaction","Late","Mood"
+"4581","Financial situation satisfaction","Late","Mood"
+"4728","Leg pain on walking","Late","Health"
+"48","Waist circumference","Late","Health"
+"49","Hip circumference","Late","Health"
+"5992","ECG, phase duration","Late",NA
+"6148_100","No eye problem/disorder","Late",NA
+"6149_1","Mouth ulcers","Late","Health"
+"6149_100","No mouth/teeth dental problem","Late","Health"
+"6150_100","No vascular/heart problem","Late","Health"
+"6150_4","High blood pressure","Late","Health"
+"6152_100","No allergy symptoms","Late","Health"
+"6152_8","Asthma","Late","Health"
+"6152_9","Hayfever, allergic rhinitis or eczema","Late","Health"
+"6159_1","Headache","Late","Health"
+"C3_SKIN","Malignant neoplasm of skin","Late",NA
+"COPD_EXCL","COPD differential diagnosis","Late","Health"
+"G6_NERPLEX","Nerve, nerve root and plexus disorders","Late","Health"
+"I25","Chronic ischaemic heart disease","Late","Health"
+"I9_CHD","Major coronary heart disease event","Late","Health"
+"I9_CORATHER","Coronary atherosclerosis","Late","Health"
+"I9_IHD","Ischaemic heart disease, wide definition","Late","Health"
+"II_NEOPLASM","Neoplasms","Late","Health"
+"ILD_DIFF_DG","ILD differential diagnosis","Late","Health"
+"IX_CIRCULATORY","Diseases of the circulatory system","Late","Health"
+"K11_HERNIA","Hernia","Late","Health"
+"PULM_MEDICATIO_COMORB","Medication related adverse effects (Asthma/COPD)","Late",NA
+"VI_NERVOUS","Diseases of the nervous system","Late","Health"
+"X_RESPIRATORY","Diseases of the respiratory system","Late","Health"
+"XII_SKIN_SUBCUTAN","Diseases of the skin and subcutaneous tissue","Late",NA
+"XIII_MUSCULOSKELET","Diseases of the musculoskeletal system and connective tissue","Late","Health"
+"XIV_GENITOURINARY","Diseases of the genitourinary system","Late","Health"
+"XIX_INJURY_POISON","Injury, poisoning and certain other consequences of external causes","Late","Health"
+"2090","Seen doctor (GP) for nerves, anxiety, tension or depression","Late","Mood"
+"2110","Able to confide","Late","Mood"
+"2129","Answered sexual history questions","Late","Mood"
+"2149","Lifetime number of sexual partners","Late","Health"
+"2207","Wears glasses or contact lenses","Late","Health"
+"2237","Plays computer games","Late","Activity"
+"22502","Cough on most days","Late","Health"
+"22599","Number of jobs held","Late","Activity"
+"2267","Use of sun/uv protection","Late","Activity"
+"23105","Basal metabolic rate","Late","Health"
+"2926","Number of unsuccessful stop-smoking attempts","Late",NA
+"2936","Likelihood of resuming smoking","Late",NA
+"2966","Age high blood pressure diagnosed","Late",NA
+"30000","White blood cell (leukocyte) count","Late","Health"
+"30120","Lymphocyte count","Late","Health"
+"30130","Monocyte count","Late","Health"
+"30170","Nucleated red blood cell count","Late",NA
+"30180","Lymphocyte percentage","Late","Health"
+"30190","Monocyte percentage","Late","Health"
+"3616","Chest pain due to walking ceases when standing still","Late",NA
+"41231_1","Hospital episode type: General episode","Late","Health"
+"4609","Longest period of depression","Late",NA
+"4674","Private healthcare","Late","Activity"
+"4825","Noisy workplace","Late","Activity"
+"6155_100","Not taking vitamin and mineral supplements","Late","Activity"
+"6160_2","Leisure/social activities: Pub or social club","Late","Activity"
+"6162_1","Types of transport used (excluding work): Car/motor vehicle","Late","Activity"
+"6179_100","Not taking mineral and other dietary supplements","Late","Activity"
+"709","Number in household","Late","Relationships"
+"728","Number of vehicles in household","Late","Activity"
+"738","Average total household income before tax","Late","Wealth"
+"796","Distance between home and job workplace","Late","Activity"
+"806","Job involves mainly walking or standing","Late","Activity"
+"826","Job involves shift work","Late","Activity"
+"864","Number of days/week walked 10+ minutes","Late","Activity"
+"874","Duration of walks","Late","Activity"
+"904","vigorous physical activity","Late","Activity"
+"943","Frequency of stair climbing in last 4 weeks","Late","Activity"
+"ASTHMA_MEDICATIO_COMORB","Medication related adverse effects","Late",NA
+"1677","Breastfed as a baby","Early","Health"
+"1707_1","Right-handed","Early",NA
+"1717","Skin colour","Early",NA
+"1787","Maternal smoking around birth","Early","Tobacco"
+"1807","Father's age at death","Early","Health"
+"1873","Number of full brothers","Early","Relationships"
+"1883","Number of full sisters","Early",NA
+"20015","Sitting height","Early","Anthropometry"
+"20022","Birth weight","Early","Anthropometry"
+"20116_0","Never smoked","Early","Tobacco"
+"20160","Ever smoked","Early","Tobacco"
+"20433","Age at first episode of depression","Early","Mood"
+"20434","Age at last episode of depression","Early",NA
+"20442","Lifetime number of depressed periods","Early",NA
+"20485","Ever contemplated self-harm","Early","Mood"
+"20487","Felt hated by family member as a child","Early","Mood"
+"20489","Felt loved as a child","Early","Mood"
+"20521","Belittlement by partner or ex-partner as an adult","Early","Relationships"
+"20522","Been in a confiding relationship as an adult","Early","Relationships"
+"20523","Physical violence by partner or ex-partner as an adult","Early","Relationships"
+"20524","Sexual interference by partner or ex-partner without consent as an adult","Early","Relationships"
+"20525","Able to pay rent/mortgage as an adult","Early","Wealth"
+"2139","Age first had sexual intercourse","Early","Relationships"
+"2217","Age started wearing glasses or contact lenses","Early","Health"
+"22501","Year ended full time education","Early","Education"
+"2867","Age started smoking in former smokers","Early","Tobacco"
+"2887","Number of cigarettes previously smoked daily","Early","Tobacco"
+"30010","Red blood cell (erythrocyte) count","Early","Health"
+"30080","Platelet count","Early","Health"
+"3526","Mother's age at death","Early",NA
+"50","Standing height","Early","Anthropometry"
+"6138_1","Have a College or University degree","Early","Education"
+"845","Age completed full time education","Early","Education"
+"924","Usual walking pace","Early","Health"
+"136","Number of operations","Late","Health"
+"137","Number of treatments/medications taken","Late","Health"
